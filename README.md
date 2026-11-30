@@ -133,6 +133,18 @@ git bundle verify repo-backup.bundle
 git archive --format=tar.gz --prefix=release-v2.1.0/ -o release-v2.1.0.tar.gz HEAD
 ```
 
+### 13. Automated Conflict Resolution (`git rerere`) & Background Maintenance
+```bash
+# Enable Reuse Recorded Resolution so Git remembers how recurring rebase/merge conflicts were resolved
+git config --global rerere.enabled true
+git rerere status
+git rerere diff
+
+# Enable scheduled background repository maintenance (commit-graph, loose object prefetch, incremental repack)
+git maintenance start
+git maintenance run --task=commit-graph
+```
+
 
 
 
