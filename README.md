@@ -145,6 +145,20 @@ git maintenance start
 git maintenance run --task=commit-graph
 ```
 
+### 14. Automated Regression Hunting (`git bisect`) & Reflog Recovery
+```bash
+# Binary-search commit history automatically using a test command to pinpoint regressions
+git bisect start
+git bisect bad HEAD
+git bisect good v1.0.0
+git bisect run pytest -q
+git bisect reset
+
+# Inspect recent HEAD movements and recover commits after an accidental reset
+git reflog -n 10
+git switch -c recovery/restored-state HEAD@{2}
+```
+
 
 
 
