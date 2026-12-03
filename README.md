@@ -159,6 +159,19 @@ git reflog -n 10
 git switch -c recovery/restored-state HEAD@{2}
 ```
 
+### 15. Partial Clones, Diff Range Audits (`git range-diff`) & Repository Health
+```bash
+# Clone a large repository on-demand without downloading historical file blobs upfront
+git clone --filter=blob:none https://github.com/Saivi-9/git-journey.git
+
+# Compare two versions of a rebased feature branch before force-pushing a PR update
+git range-diff origin/main..feature/v1 origin/main..feature/v2
+
+# Verify object database integrity and inspect packfile storage footprint
+git fsck --full --strict
+git count-objects -vH
+```
+
 
 
 
