@@ -172,6 +172,18 @@ git fsck --full --strict
 git count-objects -vH
 ```
 
+### 16. Stash Branches, Worktree Pruning & Multi-Submodule Sync
+```bash
+# Promote a saved stash directly into a new branch and drop the stash entry if clean
+git stash branch feature/recovered-work stash@{0}
+
+# Prune stale worktree administrative metadata after deleting a worktree directory
+git worktree prune --verbose
+
+# Run a status or branch check across all initialized submodules in parallel
+git submodule foreach --recursive 'git status -sb'
+```
+
 
 
 
