@@ -184,6 +184,18 @@ git worktree prune --verbose
 git submodule foreach --recursive 'git status -sb'
 ```
 
+### 17. Commit-Graph Acceleration & First-Parent Merge History Audits
+```bash
+# Build a serialized commit-graph with Bloom changed-path filters to speed up log/blame
+git commit-graph write --reachable --changed-paths
+
+# Inspect top-level Pull Request merge history on main without feature-branch noise
+git log --first-parent --oneline -n 15
+
+# Summarize non-merge commit contributions by author
+git shortlog -sn --no-merges
+```
+
 
 
 
