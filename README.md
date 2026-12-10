@@ -184,8 +184,16 @@ git worktree prune --verbose
 git submodule foreach --recursive 'git status -sb'
 ```
 
+### 17. Non-Destructive Merge Pre-Checks (`git merge-tree`), `zdiff3` Conflicts & History Summaries
+```bash
+# Simulate a 3-way merge without touching the working tree or index (exit code > 0 means conflicts)
+git merge-tree --write-tree main feature/my-branch
 
+# Enable zealous 3-way conflict markers showing the common ancestor alongside incoming changes
+git config --global merge.conflictStyle zdiff3
 
-
-
+# Summarize non-merge commit counts by contributor and count commits ahead of main
+git shortlog -sn --no-merges HEAD
+git rev-list --count main..HEAD
+```
 
