@@ -197,3 +197,15 @@ git shortlog -sn --no-merges HEAD
 git rev-list --count main..HEAD
 ```
 
+### 18. Commit-Graph Acceleration & First-Parent PR History Auditing
+```bash
+# Build a serialized commit-graph with Bloom changed-path filters to speed up log/blame
+git commit-graph write --reachable --changed-paths
+
+# Inspect top-level Pull Request merge history on main without feature-branch noise
+git log --first-parent --oneline -n 15
+
+# Verify commit-graph integrity after maintenance runs
+git commit-graph verify
+```
+
