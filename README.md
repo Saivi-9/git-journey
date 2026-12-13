@@ -209,3 +209,14 @@ git log --first-parent --oneline -n 15
 git commit-graph verify
 ```
 
+### 19. Ignore Bulk Formatting in Blame & Word-Level Diff Inspection
+```bash
+# Configure a repository-wide ignore-revs list so formatting PRs do not obscure git blame
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+git blame --ignore-revs-file .git-blame-ignore-revs src/main.py
+
+# Review prose or inline code changes with word-level color diffs and compact commit stats
+git diff --word-diff=color HEAD~1
+git show --stat --oneline HEAD
+```
+
