@@ -220,3 +220,15 @@ git diff --word-diff=color HEAD~1
 git show --stat --oneline HEAD
 ```
 
+### 20. Release Versioning (`git describe`) & Cherry-Pick Equivalence Audits
+```bash
+# Generate a deterministic human-readable version string from the nearest annotated tag
+git describe --tags --always --dirty
+
+# List commits on a feature branch whose patch-equivalent is not yet on main
+git log --cherry-pick --right-only --no-merges --oneline main...feature/my-branch
+
+# Compute a stable patch-id hash to detect identical diffs across rebased branches
+git show HEAD | git patch-id --stable
+```
+
