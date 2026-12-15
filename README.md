@@ -232,3 +232,17 @@ git log --cherry-pick --right-only --no-merges --oneline main...feature/my-branc
 git show HEAD | git patch-id --stable
 ```
 
+### 21. Commit Ancestry Audits (`git merge-base`, `git rev-list`) & Safe History Rewriting
+```bash
+# Find the common ancestor commit between two branches and verify ancestry in CI scripts
+git merge-base main feature/my-branch
+git merge-base --is-ancestor <commit-sha> main && echo "Included in main"
+
+# Count commits unique to each side of a diverged branch pair
+git rev-list --left-right --count main...feature/my-branch
+
+# Inspect the largest historical blobs before cleaning sensitive or oversized files with git-filter-repo
+git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | sort -k3 -n | tail -10
+git filter-repo --path secrets.env --invert-paths
+```
+
