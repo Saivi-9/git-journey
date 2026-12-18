@@ -246,3 +246,17 @@ git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objec
 git filter-repo --path secrets.env --invert-paths
 ```
 
+### 22. Safe Force-Pushing (`--force-with-lease`), Custom Refspecs & Shared Git Hooks
+```bash
+# Safely update a rebased remote branch only if no upstream commits were pushed since your last fetch
+git push --force-with-lease --force-if-includes origin feature/my-branch
+
+# Fetch a GitHub Pull Request into a local branch directly via a custom refspec
+git fetch origin pull/42/head:pr-42
+git switch pr-42
+
+# Share version-controlled Git hooks across a team and audit where each config value originates
+git config core.hooksPath .githooks
+git config --show-origin --list
+```
+
