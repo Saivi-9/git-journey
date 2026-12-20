@@ -260,3 +260,19 @@ git config core.hooksPath .githooks
 git config --show-origin --list
 ```
 
+### 23. Conditional Identity Configs (`includeIf`), `.gitattributes` Normalization & Ignore Diagnostics
+```bash
+# Automatically load a work-specific identity config for repositories under ~/work/
+# (~/.gitconfig)
+# [includeIf "gitdir:~/work/"]
+#   path = ~/.gitconfig-work
+
+# Re-normalize tracked files after updating line-ending rules in .gitattributes
+git add --renormalize .
+git status -sb
+
+# Trace exactly which .gitignore rule excludes a path and inspect staged index modes
+git check-ignore -v build/output.log
+git ls-files --stage
+```
+
