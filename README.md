@@ -276,3 +276,19 @@ git check-ignore -v build/output.log
 git ls-files --stage
 ```
 
+### 24. Conflict Stage Extraction, `.mailmap` Normalization & Shallow Clone Recovery
+```bash
+# Inspect base (:1:), ours (:2:), and theirs (:3:) versions of a conflicted file during a merge or rebase
+git show :1:src/config.ts
+git show :2:src/config.ts
+git show :3:src/config.ts
+
+# Verify canonical contributor identities configured via .mailmap for clean shortlog attribution
+git check-mailmap "Old Name <old@example.com>"
+git shortlog -se --no-merges HEAD
+
+# Check whether a CI clone is shallow and fetch complete commit history on demand
+git rev-parse --is-shallow-repository
+git fetch --unshallow
+```
+
