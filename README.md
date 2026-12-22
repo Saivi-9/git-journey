@@ -292,3 +292,18 @@ git rev-parse --is-shallow-repository
 git fetch --unshallow
 ```
 
+### 25. Fixup Autosquashing, Stacked Branch Rebasing (`updateRefs`) & Cross-Ref `git restore`
+```bash
+# Record a targeted fixup commit during PR review and fold it automatically on rebase
+git commit --fixup=<target-commit-sha>
+git rebase -i --autosquash origin/main
+
+# Keep dependent stacked branches synchronized automatically during an interactive rebase
+git config --global rebase.updateRefs true
+git rebase --onto main old-base feature/stacked-child
+
+# Restore a file from another branch without switching HEAD, or unstage specific changes
+git restore --source=origin/main -- src/config.ts
+git restore --staged src/config.ts
+```
+
