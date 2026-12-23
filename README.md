@@ -307,3 +307,16 @@ git restore --source=origin/main -- src/config.ts
 git restore --staged src/config.ts
 ```
 
+### 26. Structured Commit Trailers, Automated Rebase Execution (`--exec`) & Orphan Branches
+```bash
+# Append structured trailers (Co-authored-by, Reviewed-by, Signed-off-by) and query them cleanly
+git commit -s --trailer "Reviewed-by: Team Lead <lead@example.com>" -m "feat(api): add rate limiter"
+git log -n 5 --format="%h %s %(trailers:only,unfold)"
+
+# Run the test suite automatically after every rebased commit to verify intermediate history stays green
+git rebase -i --exec "pytest -q" origin/main
+
+# Start a completely new root history (e.g. gh-pages or docs archive) with no shared parent commits
+git switch --orphan gh-pages
+```
+
