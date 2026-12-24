@@ -320,3 +320,17 @@ git rebase -i --exec "pytest -q" origin/main
 git switch --orphan gh-pages
 ```
 
+### 27. Worktree Locking, Safe Untracked Cleanup & Signed Tag Verification
+```bash
+# Lock a linked worktree on removable/external media so `git worktree prune` will not delete it
+git worktree lock ../hotfix-branch --reason "Active release validation on external drive"
+git worktree unlock ../hotfix-branch
+
+# Preview untracked files and directories before interactively pruning build artifacts
+git clean -fdn
+git clean -fdi
+
+# Verify cryptographic GPG/SSH signatures on annotated release tags before deployment
+git tag -v v2.1.0
+```
+
