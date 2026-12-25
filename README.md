@@ -334,3 +334,15 @@ git clean -fdi
 git tag -v v2.1.0
 ```
 
+### 28. Object Database Packing, Garbage Collection & Unreachable Pruning
+```bash
+# Consolidate loose objects and optimize delta compression across packfiles
+git gc --aggressive --prune=now
+
+# Repack all objects into a single packfile and remove redundant packs
+git repack -a -d -f --depth=250 --window=250
+
+# Preview and prune unreachable objects older than a safe retention window
+git prune --dry-run --expire=2.weeks.ago
+```
+
