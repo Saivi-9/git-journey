@@ -346,3 +346,15 @@ git repack -a -d -f --depth=250 --window=250
 git prune --dry-run --expire=2.weeks.ago
 ```
 
+### 29. Automated Regression Hunting (`git bisect run`) & Non-Mutating `git notes` Annotations
+```bash
+# Automate binary search over commit history using a test script exit code
+git bisect start HEAD v1.4.0
+git bisect run pytest -q tests/test_regression.py
+git bisect reset
+
+# Attach post-merge audit metadata to a commit without rewriting its SHA
+git notes add -m "Benchmark verified on staging cluster (p99=12ms)" HEAD
+git log -n 3 --show-notes
+```
+
