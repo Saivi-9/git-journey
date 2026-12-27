@@ -358,3 +358,14 @@ git notes add -m "Benchmark verified on staging cluster (p99=12ms)" HEAD
 git log -n 3 --show-notes
 ```
 
+### 30. Offline Bundle Archiving (`git bundle`) & Structured Ref Auditing (`git for-each-ref`)
+```bash
+# Package repository history into a single portable archive for air-gapped transfer or backup
+git bundle create release-snapshot.bundle --all
+git bundle verify release-snapshot.bundle
+git clone release-snapshot.bundle restored-repo
+
+# Query branches and tags sorted by committer date in machine-readable format
+git for-each-ref --sort=-committerdate --format="%(refname:short) | %(objectname:short) | %(committerdate:short)" refs/heads refs/tags
+```
+
